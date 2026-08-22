@@ -1,4 +1,4 @@
-# AI Job Fit RAG Assistant
+# AI Fit RAG Assistant
 
 FastAPI-based Retrieval-Augmented Generation (RAG) backend for document ingestion, semantic search, and source-grounded LLM answers.
 
