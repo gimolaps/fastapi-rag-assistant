@@ -1,0 +1,14 @@
+.env
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.git/
+.gitignore
+data/uploads/
+data/processed/
+vector_db/
+dist/
+build/
+*.egg-info/
