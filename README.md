@@ -33,7 +33,7 @@ Many LLM applications need to answer questions from private or domain-specific d
 - FastAPI
 - Pydantic
 - Uvicorn
-- PyMuPDF
+- pypdf
 - sentence-transformers
 - `sentence-transformers/all-MiniLM-L6-v2`
 - NumPy
