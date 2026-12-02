@@ -8,7 +8,12 @@ from src.config import PROJECT_DIR
 
 
 app = FastAPI(
-    title="AI Fit RAG assistant"
+    title="AI Fit RAG Assistant",
+    description=(
+        "Retrieval-Augmented Generation API for document ingestion, "
+        "semantic search and source-grounded LLM answers."
+    ),
+    version="1.0.0"
 )
 
 
