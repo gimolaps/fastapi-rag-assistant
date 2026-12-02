@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upload Document</title>
+    <link rel="stylesheet" href="{{ url_for('static', path='/style.css') }}?v=10">
+</head>
+
+<body>
+
+    <div class="app-shell">
+
+        <aside class="sidebar">
+
+            <div class="brand">
+                <div class="brand-mark">AI</div>
+
+                <div class="brand-text">
+                    <strong>RAG Assistant</strong>
+                    <span>AI Knowledge System</span>
+                </div>
+            </div>
+
+            <nav class="nav">
+
+                <a href="/">
+                    <span class="nav-icon">⌂</span>
+                    Overview
+                </a>
+
+                <a href="/ui/upload" class="active">
+                    <span class="nav-icon">↑</span>
+                    Documents
+                </a>
+
+                <a href="/ui/chat">
+                    <span class="nav-icon">✦</span>
+                    Ask RAG
+                </a>
+
+                <a href="/docs">
+                    <span class="nav-icon">⌘</span>
+                    API Docs
+                </a>
+
+            </nav>
+
+            <div class="sidebar-footer">
+                FastAPI · ChromaDB · LLM
+            </div>
+
+        </aside>
+
+
+        <main class="page">
+
+            <div class="page-inner">
+
+                <div class="eyebrow">Knowledge Base</div>
+
+                <h1>Upload & ingest</h1>
+
+                <p class="page-description">
+                    Add a document to the knowledge base.
+                    The backend extracts text, creates chunks,
+                    generates embeddings and indexes them in ChromaDB.
+                </p>
+
+
+                <div class="card">
+
+                    <div class="card-header">
+                        <h2>Document configuration</h2>
+
+                        <p>
+                            Supported formats: TXT, Markdown and PDF
+                        </p>
+                    </div>
+
+
+                    <div class="card-body">
+
+                        <form id="upload-form">
+
+                            <div class="field">
+
+                                <label for="file">
+                                    Document
+                                </label>
+
+                                <input type="file" id="file" name="file" accept=".txt,.md,.pdf" required>
+
+                            </div>
+
+
+                            <div class="form-row">
+
+                                <div class="field">
+
+                                    <label for="document_type">
+                                        Document type
+                                    </label>
+
+                                    <input type="text" id="document_type" name="document_type" value="technical_doc"
+                                        required>
+
+                                </div>
+
+
+                                <div class="field">
+
+                                    <label for="problem_type">
+                                        Problem type
+                                    </label>
+
+                                    <input type="text" id="problem_type" name="problem_type" value="machine_learning"
+                                        required>
+
+                                </div>
+
+                            </div>
+
+
+                            <div class="form-row">
+
+                                <div class="field">
+
+                                    <label for="access_level">
+                                        Access level
+                                    </label>
+
+                                    <select id="access_level" name="access_level" required>
+                                        <option value="public">public</option>
+                                        <option value="private">private</option>
+                                    </select>
+
+                                </div>
+
+
+                                <div class="field">
+
+                                    <label for="collection_name">
+                                        Chroma collection
+                                    </label>
+
+                                    <input type="text" id="collection_name" name="collection_name"
+                                        value="rag_documents_cosine" required>
+
+                                </div>
+
+                            </div>
+
+
+                            <button type="submit" id="upload-button">
+                                ↑ Upload and Ingest
+                            </button>
+
+                        </form>
+
+
+                        <div id="status-message" class="status-message"></div>
+
+                    </div>
+
+                </div>
+
+
+                <section id="ingest-result" class="result" hidden>
+
+                    <h2>Ingestion Result</h2>
+
+                    <div id="result-content"></div>
+
+                </section>
+
+            </div>
+
+        </main>
+
+    </div>
+
+
+    <script src="{{ url_for('static', path='/app.js') }}?v=10"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Job Fit RAG Assistant</title>
+    <link rel="stylesheet" href="{{ url_for('static', path='/style.css') }}?v=10">
+</head>
+
+<body>
+
+    <div class="app-shell">
+
+        <aside class="sidebar">
+
+            <div class="brand">
+                <div class="brand-mark">AI</div>
+
+                <div class="brand-text">
+                    <strong>RAG Assistant</strong>
+                    <span>AI Knowledge System</span>
+                </div>
+            </div>
+
+            <nav class="nav">
+                <a href="/" class="active">
+                    <span class="nav-icon">⌂</span>
+                    Overview
+                </a>
+
+                <a href="/ui/upload">
+                    <span class="nav-icon">↑</span>
+                    Documents
+                </a>
+
+                <a href="/ui/chat">
+                    <span class="nav-icon">✦</span>
+                    Ask RAG
+                </a>
+
+                <a href="/docs">
+                    <span class="nav-icon">⌘</span>
+                    API Docs
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                FastAPI · ChromaDB · LLM
+            </div>
+
+        </aside>
+
+
+        <main class="page">
+
+            <div class="page-inner">
+
+                <div class="eyebrow">Retrieval Augmented Generation</div>
+
+                <h1>
+                    Ask your documents.
+                    <span class="hero-accent">Get grounded answers.</span>
+                </h1>
+
+                <p class="page-description">
+                    Upload documents, index them using semantic embeddings
+                    and ask questions through a RAG pipeline powered by
+                    ChromaDB and an LLM.
+                </p>
+
+
+                <div class="dashboard-grid">
+
+                    <a href="/ui/upload" class="action-card">
+
+                        <div class="action-icon">↑</div>
+
+                        <h3>Upload documents</h3>
+
+                        <p>
+                            Add TXT, Markdown or PDF documents
+                            to your vector knowledge base.
+                        </p>
+
+                    </a>
+
+
+                    <a href="/ui/chat" class="action-card">
+
+                        <div class="action-icon">✦</div>
+
+                        <h3>Ask RAG</h3>
+
+                        <p>
+                            Search indexed knowledge and generate
+                            source-grounded answers.
+                        </p>
+
+                    </a>
+
+
+                    <a href="/docs" class="action-card">
+
+                        <div class="action-icon">⌘</div>
+
+                        <h3>Explore API</h3>
+
+                        <p>
+                            Open Swagger and inspect the FastAPI
+                            backend endpoints directly.
+                        </p>
+
+                    </a>
+
+                </div>
+
+
+                <div class="tech-strip">
+                    <span>FastAPI</span>
+                    <span>Python</span>
+                    <span>RAG</span>
+                    <span>ChromaDB</span>
+                    <span>Sentence Transformers</span>
+                    <span>LLM</span>
+                    <span>Docker</span>
+                </div>
+
+            </div>
+
+        </main>
+
+    </div>
+
+</body>
+
+</html>

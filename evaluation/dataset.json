@@ -1,0 +1,38 @@
+[
+    {
+        "id": 1,
+        "question": "What causes DNS errors?",
+        "expected_source": "network_errors.txt",
+        "expected_answer": "Incorrect DNS configuration, unavailable DNS servers or network connectivity issues."
+    },
+    {
+        "id": 2,
+        "question": "Why can't my computer resolve domain names?",
+        "expected_source": "network_errors.txt",
+        "expected_answer": "There may be a DNS configuration, DNS server or network connectivity problem."
+    },
+    {
+        "id": 3,
+        "question": "What does HTTP 401 mean?",
+        "expected_source": "api_errors.txt",
+        "expected_answer": "Authentication credentials are missing or invalid."
+    },
+    {
+        "id": 4,
+        "question": "What happens when a client exceeds the API rate limit?",
+        "expected_source": "api_errors.txt",
+        "expected_answer": "The server returns HTTP 429 Too Many Requests."
+    },
+    {
+        "id": 5,
+        "question": "Why is my processor overheating?",
+        "expected_source": "hardware_errors.txt",
+        "expected_answer": "Dust accumulation, insufficient cooling or degraded thermal paste."
+    },
+    {
+        "id": 6,
+        "question": "Can faulty memory cause system crashes?",
+        "expected_source": "hardware_errors.txt",
+        "expected_answer": "Yes, RAM failures may cause unexpected system crashes."
+    }
+]

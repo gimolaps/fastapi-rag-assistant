@@ -1,0 +1,36 @@
+services:
+  rag-api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+
+    image: fastapi-rag-assistant:1.0.0-cpu
+
+    ports:
+      - "127.0.0.1:8003:8000"
+
+    env_file:
+      - .env
+
+    restart: unless-stopped
+
+    volumes:
+      - rag_data:/app/data
+      - chroma_data:/app/vector_db/chroma
+      - model_cache:/app/model_cache
+
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=5)"
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 120s
+
+volumes:
+  rag_data:
+  chroma_data:
+  model_cache:

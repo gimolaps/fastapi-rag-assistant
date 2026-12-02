@@ -1,0 +1,8 @@
+DNS errors occur when a domain name cannot be resolved
+to an IP address.
+
+Common causes include incorrect DNS configuration,
+unavailable DNS servers and network connectivity issues.
+
+To troubleshoot DNS problems, verify network connectivity,
+check DNS settings and clear the local DNS cache.

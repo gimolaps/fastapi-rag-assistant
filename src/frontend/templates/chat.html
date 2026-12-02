@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ask RAG</title>
+    <link rel="stylesheet" href="{{ url_for('static', path='/style.css') }}?v=10">
+</head>
+
+<body>
+
+    <div class="app-shell">
+
+        <aside class="sidebar">
+
+            <div class="brand">
+                <div class="brand-mark">AI</div>
+
+                <div class="brand-text">
+                    <strong>RAG Assistant</strong>
+                    <span>AI Knowledge System</span>
+                </div>
+            </div>
+
+            <nav class="nav">
+
+                <a href="/">
+                    <span class="nav-icon">⌂</span>
+                    Overview
+                </a>
+
+                <a href="/ui/upload">
+                    <span class="nav-icon">↑</span>
+                    Documents
+                </a>
+
+                <a href="/ui/chat" class="active">
+                    <span class="nav-icon">✦</span>
+                    Ask RAG
+                </a>
+
+                <a href="/docs">
+                    <span class="nav-icon">⌘</span>
+                    API Docs
+                </a>
+
+            </nav>
+
+            <div class="sidebar-footer">
+                FastAPI · ChromaDB · LLM
+            </div>
+
+        </aside>
+
+
+        <main class="page">
+
+            <div class="page-inner">
+
+                <div class="eyebrow">Semantic Retrieval</div>
+
+                <h1>
+                    Ask the
+                    <span class="hero-accent">knowledge base</span>
+                </h1>
+
+                <p class="page-description">
+                    Your question is embedded, matched against ChromaDB
+                    and answered using retrieved document context.
+                </p>
+
+
+                <div class="card">
+
+                    <div class="card-header">
+
+                        <h2>RAG query</h2>
+
+                        <p>
+                            Configure retrieval and ask your question.
+                        </p>
+
+                    </div>
+
+
+                    <div class="card-body">
+
+                        <form id="chat-form">
+
+                            <div class="field">
+
+                                <label for="question">
+                                    Question
+                                </label>
+
+                                <textarea id="question" name="question"
+                                    placeholder="What skills are required for Junior AI Engineer?" required></textarea>
+
+                            </div>
+
+
+                            <div class="form-row">
+
+                                <div class="field">
+
+                                    <label for="problem_type">
+                                        Problem type
+                                    </label>
+
+                                    <select id="problem_type" name="problem_type" required disabled>
+                                        <option value="">Select problem type</option>
+                                    </select>
+
+                                </div>
+
+
+                                <div class="field">
+
+                                    <label for="access_level">
+                                        Access level
+                                    </label>
+
+                                    <select id="access_level" name="access_level" required>
+                                        <option value="public">public</option>
+                                        <option value="private">private</option>
+                                    </select>
+
+                                </div>
+
+                            </div>
+
+
+                            <div class="form-row">
+
+                                <div class="field">
+
+                                    <label for="collection_name">
+                                        Collection
+                                    </label>
+
+                                    <select id="collection_name" name="collection_name" required>
+                                        <option value="">Select collection</option>
+                                    </select>
+
+                                </div>
+
+
+                                <div class="field">
+
+                                    <label for="top_k">
+                                        Top K
+                                    </label>
+
+                                    <input type="number" id="top_k" name="top_k" value="3" min="1" max="10" required>
+
+                                </div>
+
+                            </div>
+
+
+                            <button type="submit" id="chat-button">
+                                ✦ Ask RAG
+                            </button>
+
+                        </form>
+
+
+                        <div id="chat-status-message" class="status-message"></div>
+
+                    </div>
+
+                </div>
+
+
+                <section id="chat-result" class="result" hidden>
+
+                    <h2>RAG Result</h2>
+
+                    <div id="answer-info"></div>
+
+                    <div id="fallback-info" class="fallback-info" hidden></div>
+
+                    <div id="answer-content"></div>
+
+
+                    <div id="sources-section" hidden>
+
+                        <h3>Sources</h3>
+
+                        <div id="sources-content"></div>
+
+                    </div>
+
+                </section>
+
+            </div>
+
+        </main>
+
+    </div>
+
+
+    <script src="{{ url_for('static', path='/app.js') }}?v=11"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,7 @@
+CPU overheating can be caused by dust accumulation,
+insufficient cooling or degraded thermal paste.
+
+RAM failures may cause unexpected system crashes,
+application errors and memory corruption.
+
+Hardware diagnostics can help identify faulty components.

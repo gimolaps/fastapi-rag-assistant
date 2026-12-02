@@ -1,0 +1,111 @@
+{
+    "collection_name": "rag_evaluation",
+    "problem_type": "it_support",
+    "access_level": "public",
+    "top_k": 3,
+    "metrics": {
+        "total_questions": 6,
+        "hit_rate_at_1": 1.0,
+        "hit_rate_at_3": 1.0,
+        "mrr_at_3": 1.0,
+        "average_latency_seconds": 1.710368883334013
+    },
+    "results": [
+        {
+            "id": 1,
+            "question": "What causes DNS errors?",
+            "expected_source": "network_errors.txt",
+            "retrieved_sources": [
+                "network_errors.txt",
+                "hardware_errors.txt",
+                "api_errors.txt"
+            ],
+            "rank": 1,
+            "hit_at_1": 1,
+            "hit_at_3": 1,
+            "reciprocal_rank": 1.0,
+            "confidence": "high",
+            "latency_seconds": 9.227839400002267
+        },
+        {
+            "id": 2,
+            "question": "Why can't my computer resolve domain names?",
+            "expected_source": "network_errors.txt",
+            "retrieved_sources": [
+                "network_errors.txt",
+                "hardware_errors.txt",
+                "api_errors.txt"
+            ],
+            "rank": 1,
+            "hit_at_1": 1,
+            "hit_at_3": 1,
+            "reciprocal_rank": 1.0,
+            "confidence": "medium",
+            "latency_seconds": 0.20581200000015087
+        },
+        {
+            "id": 3,
+            "question": "What does HTTP 401 mean?",
+            "expected_source": "api_errors.txt",
+            "retrieved_sources": [
+                "api_errors.txt",
+                "network_errors.txt",
+                "hardware_errors.txt"
+            ],
+            "rank": 1,
+            "hit_at_1": 1,
+            "hit_at_3": 1,
+            "reciprocal_rank": 1.0,
+            "confidence": "high",
+            "latency_seconds": 0.2033201000012923
+        },
+        {
+            "id": 4,
+            "question": "What happens when a client exceeds the API rate limit?",
+            "expected_source": "api_errors.txt",
+            "retrieved_sources": [
+                "api_errors.txt",
+                "hardware_errors.txt",
+                "network_errors.txt"
+            ],
+            "rank": 1,
+            "hit_at_1": 1,
+            "hit_at_3": 1,
+            "reciprocal_rank": 1.0,
+            "confidence": "medium",
+            "latency_seconds": 0.2088283999983105
+        },
+        {
+            "id": 5,
+            "question": "Why is my processor overheating?",
+            "expected_source": "hardware_errors.txt",
+            "retrieved_sources": [
+                "hardware_errors.txt",
+                "api_errors.txt",
+                "network_errors.txt"
+            ],
+            "rank": 1,
+            "hit_at_1": 1,
+            "hit_at_3": 1,
+            "reciprocal_rank": 1.0,
+            "confidence": "high",
+            "latency_seconds": 0.20440899999812245
+        },
+        {
+            "id": 6,
+            "question": "Can faulty memory cause system crashes?",
+            "expected_source": "hardware_errors.txt",
+            "retrieved_sources": [
+                "hardware_errors.txt",
+                "network_errors.txt",
+                "api_errors.txt"
+            ],
+            "rank": 1,
+            "hit_at_1": 1,
+            "hit_at_3": 1,
+            "reciprocal_rank": 1.0,
+            "confidence": "medium",
+            "latency_seconds": 0.21200440000393428
+        }
+    ]
+}

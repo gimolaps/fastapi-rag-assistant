@@ -1,0 +1,8 @@
+HTTP 401 Unauthorized indicates that authentication
+credentials are missing or invalid.
+
+HTTP 403 Forbidden indicates that the server refuses
+to grant access to the requested resource.
+
+HTTP 429 Too Many Requests indicates that the client
+has exceeded the allowed request rate.
