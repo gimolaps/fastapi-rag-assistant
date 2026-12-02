@@ -1,0 +1,37 @@
+name: RAG Assistant CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Build Docker image
+        run: docker build -t rag-assistant-ci .
+
+      - name: Verify CPU-only PyTorch
+        run: |
+          docker run --rm rag-assistant-ci \
+            python -c "import torch; assert torch.version.cuda is None"
+
+      - name: Run Pytest
+        run: |
+          docker run --rm \
+            --env-file .env.example \
+            -e LLM_API_KEY=ci-placeholder \
+            rag-assistant-ci \
+            python -m pytest -v
