@@ -4,6 +4,12 @@ A FastAPI-based Retrieval-Augmented Generation (RAG) application for document in
 
 The project demonstrates the full RAG development lifecycle: document processing, retrieval, generation, evaluation-driven improvements, automated testing, and containerized deployment.
 
+[![CI](https://github.com/gimolaps/fastapi-rag-assistant/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/gimolaps/fastapi-rag-assistant/actions/workflows/ci.yml)
+![Python](https://img.shields.io/badge/Python-3.11-blue)
+![FastAPI](https://img.shields.io/badge/FastAPI-Backend-009688)
+![Tests](https://img.shields.io/badge/Tests-56%20passed-brightgreen)
+![Docker](https://img.shields.io/badge/Docker-CPU%20optimized-2496ED)
+
 ## Project Highlights
 
 | Metric | Result |
@@ -15,6 +21,36 @@ The project demonstrates the full RAG development lifecycle: document processing
 | Docker image disk usage | **10.1 GB → 2.58 GB (−74.46%)** |
 
 Evaluation results are from a small controlled corpus of three documents and twelve questions, including six answerable and six unanswerable questions. The same dataset was used for threshold calibration and final evaluation; these results are not a guarantee of performance on unseen data. Final answer correctness and groundedness were not independently re-scored.
+
+## Application Screenshots
+
+### Overview
+
+![Application overview](docs/screenshots/overview.png)
+
+### Document Ingestion
+
+![Document ingestion](docs/screenshots/document-ingestion.png)
+
+### Source-Grounded RAG Answer
+
+![RAG answer](docs/screenshots/rag-answer.png)
+
+### Insufficient Context Handling
+
+![Insufficient context](docs/screenshots/insufficient-context.png)
+
+### No Relevant Documents
+
+![No relevant documents](docs/screenshots/not-found.png)
+
+### REST API Documentation
+
+![Swagger UI](docs/screenshots/swagger.png)
+
+### GitHub Actions CI
+
+![CI pipeline](docs/screenshots/ci-pipeline.png)
 
 ## Features
 
